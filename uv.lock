@@ -1,9 +1,9 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11, <3.13"
 resolution-markers = [
-    "python_full_version < '3.12'",
     "python_full_version >= '3.12'",
+    "python_full_version < '3.12'",
 ]
 
 [[package]]
@@ -986,7 +986,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "beartype" },
+    { name = "beartype", specifier = "<0.23" },
     { name = "cola-ml" },
     { name = "flax" },
     { name = "gpjax", specifier = ">0.11.1,<=0.12.2" },
