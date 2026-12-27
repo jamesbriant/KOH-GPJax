@@ -23,6 +23,25 @@ responsible for reviewing the full diff and verifying the results.
    this guide. Keep upstream administrative and release credentials outside the
    agent's environment.
 
+## Pre-commit checks
+
+From the repository root, install the hook in every new clone before your first
+commit. For an agent, run this setup in the checkout and environment where it
+will commit, with `uv` available on its PATH.
+
+```bash
+uv run --locked --group lint pre-commit install
+```
+
+The hook uses the repository's [.pre-commit-config.yaml](.pre-commit-config.yaml)
+and locked Ruff version. It checks staged Python files in `kohgpjax/` and
+`tests/` for lint and formatting errors. Fix and restage any failures before
+committing. Keep the hook enabled for human and agent commits and report setup
+failures before committing.
+
+To run the same checks across all tracked files, use
+`uv run --locked --group lint pre-commit run --all-files`.
+
 ## Changes and evidence
 
 - Keep each PR focused. Discuss substantial changes to the statistical model,
