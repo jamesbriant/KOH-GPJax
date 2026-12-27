@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Kennedy & O'Hagan Bayesian calibration framework written in JAX and GPJax"
 readme = "README.md"
 requires-python = ">=3.11, <3.13" # Match GPJax range for safety
-license = { text = "MIT" }
+license = { text = "GPL-3.0-only" }
 keywords = ["gaussian-processes", "jax", "machine-learning", "bayesian", "calibration", "kennedy-ohagan"]
 authors = [{ name = "James Briant", email = "james.briant.21@ucl.ac.uk" }]
 classifiers = [
