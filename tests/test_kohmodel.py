@@ -1,7 +1,9 @@
 import gpjax as gpx  # Using gpx alias for gpjax
 import numpyro.distributions as npd
 import pytest
+from flax import nnx
 from gpjax.dataset import Dataset  # Corrected import
+from gpjax.parameters import Parameter
 from jax import grad, jit
 from jax import (
     numpy as jnp,
@@ -411,6 +413,29 @@ def test_gp_posterior(
     assert isinstance(posterior.likelihood, gpx.likelihoods.Gaussian)
     # Check if the kernel within the prior is a KOHKernel
     assert isinstance(posterior.prior.kernel, KOHKernel)
+
+
+@pytest.mark.parametrize(
+    "enable_simulation_noise", [False, True], ids=["field", "field-and-simulation"]
+)
+def test_learnable_noise_is_included_in_gpjax_trainable_state(
+    minimal_koh_model_fixture: MinimalKOHModel,
+    gpjax_params_fixture: ModelParameterDict,
+    enable_simulation_noise: bool,
+):
+    params = gpjax_params_fixture
+    if enable_simulation_noise:
+        params = {
+            **params,
+            "epsilon_eta": {"variances": {"obs_noise": jnp.array(0.25)}},
+        }
+
+    posterior = minimal_koh_model_fixture.GP_posterior(params)
+    _, trainable_state, *_ = nnx.split(posterior, Parameter, ...)
+    trainable_paths = {path[-2:] for path, _ in trainable_state.flat_state()}
+
+    assert ("k_epsilon", "variance") in trainable_paths
+    assert (("k_epsilon_eta", "variance") in trainable_paths) == enable_simulation_noise
 
 
 def test_gpjax_fit_scipy_improves_objective_and_keeps_fixed_noise_fixed(
