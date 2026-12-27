@@ -84,8 +84,8 @@ Before a PR is accepted:
 - The GitHub **Documentation** check (`docs`) must pass on the latest revision.
 - Where the **Tests** workflow runs, both locked-environment jobs and all four
   fresh GPJax compatibility jobs must pass. The locked Python 3.12 job enforces
-  the configured 70% coverage threshold. GitHub skips this workflow on
-  Markdown-only PRs.
+  the configured 70% coverage threshold. It also runs the same pre-commit checks
+  across all tracked files. GitHub skips this workflow on Markdown-only PRs.
 - The PR must include the results of applicable local checks. Report any
   checks that could not be run and why. The maintainer decides whether the
   available evidence is sufficient before merging.

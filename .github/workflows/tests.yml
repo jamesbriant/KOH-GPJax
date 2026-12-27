@@ -36,6 +36,10 @@ jobs:
       - name: Sync locked test environment
         run: uv sync --locked --group test
 
+      - name: Run pre-commit checks
+        if: matrix.python-version == '3.12'
+        run: uv run --locked --group lint pre-commit run --all-files
+
       - name: Run tests
         run: uv run --locked --group test ${{ matrix.pytest-command }}
 
